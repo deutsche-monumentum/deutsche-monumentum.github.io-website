@@ -13,3 +13,7 @@
 # Dateien mit Prüfsumme im Namen ändern sich nie – dürfen ein Jahr im Browser bleiben (schnellere Seite)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare-Testadresse (*.workers.dev) für Suchmaschinen sperren – die echte Domain bleibt indexierbar
+https://:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
