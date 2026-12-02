@@ -1,0 +1,11 @@
+// Einstellungen für Cloudflare (Workers mit statischen Dateien).
+// Cloudflare baut die Seite mit „npm run build“ und liefert den Ordner „dist“ aus.
+// _headers (Schutzeinstellungen) und _redirects (Weiterleitungen) in „public“ werden automatisch übernommen.
+{
+  "name": "deutsche-monumentum",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
