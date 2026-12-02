@@ -3,12 +3,13 @@
 import Basis from '../layouts/Basis.astro';
 import Layout5 from '../components/sektionen/Layout5.astro';
 import Layout414 from '../components/sektionen/Layout414.astro';
+import Layout121 from '../components/sektionen/Layout121.astro';
 import { bilder } from '../data/bilder';
 ---
 <Basis titel="Werkstatt – Testseite | Deutsche Monumentum" noindex>
   <div style="height:var(--nav-height);background:var(--paper-warm)"></div>
   <Layout5
-    ziffer="I." thema="Werkstatt / Relume Layout 5" zaehler="01 / 02" tagline="Denkmal-AfA" nummer="01"
+    ziffer="I." thema="Werkstatt / Relume Layout 5" zaehler="01 / 03" tagline="Denkmal-AfA" nummer="01"
     ueberschrift="Warum ein Denkmal Ihre Steuerlast so stark senkt wie kaum eine andere Kapitalanlage"
     text="Beim Kauf eines Baudenkmals schreiben Sie den Sanierungsanteil über zwölf Jahre steuerlich ab – oft 70 % und mehr des Kaufpreises. So verwandeln Sie Steuerlast Schritt für Schritt in eigenes Vermögen."
     punkte={[
@@ -20,7 +21,7 @@ import { bilder } from '../data/bilder';
     bild={bilder.eduardVideo}
   />
   <Layout414
-    ziffer="II." thema="Werkstatt / Relume Layout 414" zaehler="02 / 02" tagline="Referenzen" nummer="02"
+    ziffer="II." thema="Werkstatt / Relume Layout 414" zaehler="02 / 03" tagline="Referenzen" nummer="02"
     ueberschrift="Denkmäler, die wir mit unseren Partnern neu belebt haben"
     text="Von der Kaserne in Rastatt bis zum Altbau in Wilhelmshaven: Jedes Projekt verbindet historische Bausubstanz mit zeitgemäßem Wohnen – und bietet Kapitalanlegern die steuerlichen Vorteile eines Baudenkmals."
     knopf={{ text: 'Kontakt aufnehmen', link: '#kontakt' }}
@@ -37,5 +38,17 @@ import { bilder } from '../data/bilder';
       { src: bilder.heroBautraeger, alt: 'Weingut Brenner', caption: 'Weingut Brenner', innen: bilder.baHomeInnenNachher },
       { src: bilder.baWhvAussenNachher, alt: 'Wilhelmshaven nach der Sanierung', caption: 'Wilhelmshaven nach der Sanierung', innen: bilder.dsBild4 },
     ]}
+  />
+  <Layout121
+    ziffer="III." thema="Werkstatt / Relume Layout 121" zaehler="03 / 03" tagline="Ablauf" nummer="03"
+    ueberschrift="In vier Schritten zu Ihrer Denkmalimmobilie"
+    schritte={[
+      { titel: 'Persönliches Erstgespräch', text: 'Wir klären Ihre Ziele, Ihr zu versteuerndes Einkommen und Ihren finanziellen Rahmen – unverbindlich und vertraulich.' },
+      { titel: 'Passendes Objekt auswählen', text: 'Sie erhalten ausgewählte Denkmalprojekte mit Exposé und einer Musterberechnung, die auf Ihre Situation zugeschnitten ist.' },
+      { titel: 'Reservierung und Notartermin', text: 'Nach Ihrer Entscheidung reservieren wir die Wohnung, begleiten die Finanzierung und bereiten den Notartermin vor.' },
+      { titel: 'Steuervorteil nutzen', text: 'Ab Fertigstellung schreiben Sie den Sanierungsanteil über zwölf Jahre ab – wir bleiben auch danach Ihr Ansprechpartner.' },
+    ]}
+    knopf={{ text: 'Kontakt aufnehmen', link: '#kontakt' }}
+    knopf2={{ text: 'aktuelle Projekte', link: '/projekte' }}
   />
 </Basis>
