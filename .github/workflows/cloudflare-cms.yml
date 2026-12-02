@@ -1,0 +1,42 @@
+# Sanity → Cloudflare: Wurde in Sanity (CMS) etwas veröffentlicht, wird die Website bei Cloudflare neu gebaut.
+# So funktioniert es: Dieser Ablauf vergleicht den Stand in Sanity mit der Datei „cms-stand.txt“.
+# Hat sich etwas geändert, wird die Datei aktualisiert und in „main“ abgelegt – das löst bei Cloudflare
+# automatisch einen neuen Build aus (Cloudflare ist mit diesem Repo verbunden).
+# Auslöser: alle 15 Minuten, sofort per Sanity-Webhook (repository_dispatch „sanity-veroeffentlicht“)
+# oder von Hand unter Actions → „Sanity → Cloudflare“ → „Run workflow“.
+# Hinweis: Wird das Repo privat, verbraucht die Zeitsteuerung Actions-Minuten – dann auf Webhook umstellen.
+name: Sanity → Cloudflare
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sanity-veroeffentlicht]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudflare-cms
+  cancel-in-progress: false
+
+jobs:
+  abgleichen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sanity-Stand prüfen und bei Änderung ablegen
+        run: |
+          Q='{"query":"{\"n\": count(*[!(_id in path(\"_.**\")) && !(_type match \"sanity.*\") && !(_type match \"system.*\")]), \"t\": (*[!(_id in path(\"_.**\")) && !(_type match \"sanity.*\") && !(_type match \"system.*\")] | order(_updatedAt desc))[0]._updatedAt}"}'
+          NEU=$(curl -sf -X POST -H 'Content-Type: application/json' -d "$Q" "https://kgw2l752.api.sanity.io/v2025-02-19/data/query/production?perspective=published" | jq -r '.result | "\(.n)|\(.t)"' || echo "fehler")
+          ALT=$(cat cms-stand.txt 2>/dev/null || echo "keiner")
+          echo "Sanity: $NEU / zuletzt gebaut: $ALT"
+          if [ "$NEU" = "fehler" ]; then echo "Sanity nicht erreichbar – nichts zu tun"; exit 0; fi
+          if [ "$NEU" = "$ALT" ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "Keine Änderung"; exit 0; fi
+          echo "$NEU" > cms-stand.txt
+          git config user.name "Sanity-Abgleich"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cms-stand.txt
+          if git diff --cached --quiet; then git commit --allow-empty -m "CMS: Neu bauen (von Hand ausgelöst)"; else git commit -m "CMS: Inhalte aus Sanity übernommen ($NEU)"; fi
+          git push

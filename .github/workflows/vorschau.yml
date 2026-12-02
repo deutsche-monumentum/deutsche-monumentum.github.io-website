@@ -9,10 +9,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [sanity-veroeffentlicht]
-  schedule:
-    - cron: '*/10 * * * *'
+# Sanity-Änderungen übernimmt seit Dez. 2026 „cloudflare-cms.yml“ (Live-Seite bei Cloudflare);
+# diese GitHub-Vorschau baut nur noch bei Code-Änderungen.
 
 permissions:
   contents: read
