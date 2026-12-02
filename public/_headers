@@ -15,5 +15,5 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Cloudflare-Testadresse (*.workers.dev) für Suchmaschinen sperren – die echte Domain bleibt indexierbar
-https://:subdomain.workers.dev/*
+https://deutsche-monumentum.eduard-kovac.workers.dev/*
   X-Robots-Tag: noindex, nofollow
