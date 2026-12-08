@@ -90,8 +90,9 @@
 /kalkulator/ /berechnungstool 301
 
 # Platzhalter (in Webflow „/(.*)“) – nach den Einzelregeln
-/projekt-landingpag/*       /projekte    301
-/neu-projekt-landingpage/*  /projekte    301
+# ACHTUNG: Bei Cloudflare gewinnen Platzhalter-Regeln (*) gegen genaue Regeln, egal in welcher Reihenfolge.
+# Deshalb KEIN Platzhalter für /projekt-landingpag/ und /neu-projekt-landingpage/: Er würde die 14 genauen
+# Weiterleitungen oben überdecken. (In Webflow lieferten diese Platzhalter ohnehin 404.)
 /projekt-kachel/*           /projekte    301
 /cta1-projekt/*             /projekte    301
 /referenz-landingpage/*     /referenzen  301
