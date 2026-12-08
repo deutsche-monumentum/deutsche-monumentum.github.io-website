@@ -2,6 +2,16 @@
 // Kalkulator-Seiten /berechnungstool/denkmal und /berechnungstool/qng
 // In Webflow: CMS-Vorlage „Berechnungstool“ – die Seite bindet den Rechner von GitHub Pages ein (Feld „Rechner-URL“).
 // Der genaue Einbettungscode in Webflow war über die Schnittstelle nicht lesbar; hier als ganzseitiges iframe umgesetzt.
+import { bilder } from '../../data/bilder';
+// Farben (Variablen) und Schrift für den Cookie-Hinweis – die Seite lädt sonst kein Stylesheet
+import '../../styles/tokens.css';
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+// Cookie-Banner und Tracking wie auf allen anderen Seiten (in Webflow liefen dmCookies/dmTracking auch hier)
+import cookieCss from '../../skripte/cookie-css.js?raw';
+import cookies from '../../skripte/cookies.js?raw';
+import tracking from '../../skripte/tracking.js?raw';
+import { trackingDomain } from '../../data/formular';
 export function getStaticPaths() {
   return [
     { params: { slug: 'denkmal' }, props: { name: 'Denkmal Kalkulator', url: 'https://deutsche-monumentum.github.io/berechnungstool/denkmal/' } },
@@ -9,17 +19,33 @@ export function getStaticPaths() {
   ];
 }
 const { name, url } = Astro.props;
+// SEO-Angaben wie in Webflow (Canonical, Social-Media-Vorschau)
+const titel = `${name} | Deutsche Monumentum`;
+const beschreibung = 'Musterberechnung für Ihre Investition: Steuervorteil, Finanzierung und Überschuss Jahr für Jahr – interaktiv berechnet.';
+const canonical = `${Astro.site!.origin}/berechnungstool/${Astro.params.slug}`;
+const ogBild = new URL(bilder.ogStandard, Astro.site).href;
+const trackingNurAufDomain = `if (location.hostname === '${trackingDomain}' || location.hostname.endsWith('.${trackingDomain}')) {${tracking}}`;
 ---
 <!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{name} | Deutsche Monumentum</title>
-  <meta name="description" content="Musterberechnung für Ihre Investition: Steuervorteil, Finanzierung und Überschuss Jahr für Jahr – interaktiv berechnet." />
+  <title>{titel}</title>
+  <meta name="description" content={beschreibung} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={titel} />
+  <meta property="og:description" content={beschreibung} />
+  <meta property="og:image" content={ogBild} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>html,body{margin:0;height:100%;background:#fdfcfa}iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}</style>
 </head>
 <body>
   <iframe src={url} title={name}></iframe>
+  <script is:inline set:html={cookieCss} />
+  <script is:inline set:html={cookies} />
+  <script is:inline set:html={trackingNurAufDomain} />
 </body>
 </html>

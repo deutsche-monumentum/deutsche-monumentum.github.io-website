@@ -25,6 +25,8 @@ export function formularAnbinden(form: HTMLFormElement) {
       access_key: schluessel, subject: form.dataset.betreff, from_name: form.dataset.absender,
       replyto: daten['E-Mail'], botcheck: (form.elements.namedItem('botcheck') as HTMLInputElement).checked,
     });
+    // Kopie an den Zoho-Parser (Web3Forms „ccemail“, nur Pro-Tarif) – siehe src/data/formular.ts
+    if (form.dataset.kopie) daten.ccemail = form.dataset.kopie;
     const knopf = form.querySelector('.senden') as HTMLButtonElement;
     knopf.disabled = true; knopf.textContent = 'Wird gesendet …';
     try {

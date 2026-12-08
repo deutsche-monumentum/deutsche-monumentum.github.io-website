@@ -58,10 +58,18 @@ a { color: inherit; }
   .h3 { font-size: 3rem; line-height: 1.1; }
   .h4 { font-size: 1.2rem; }                          /* header_4 */
 }
+/* Webflow-Breakpoints (heading_1 / heading_2 / heading_3), am 03.12.2026 mit der Live-CSS abgeglichen:
+   Heading_1 und Heading_2 ändern sich erst unter 480 px; Heading_3 schon ab 991 und 767 px. */
+@media (max-width: 991px) {
+  .h3 { font-size: 2.9rem; }
+}
 @media (max-width: 767px) {
-  .h1 { font-size: 2.2rem; }
-  .h2 { font-size: 2rem; }
   .h3 { font-size: 2.5rem; line-height: 2.8rem; }
+}
+@media (max-width: 479px) {
+  .h1, .h2 { font-size: 1.75rem; line-height: 1.4; }
+  .h1.weiss { font-size: 2.4rem; line-height: 1.2; }  /* Heading_1.weiss (Seitenkopf) */
+  .h3 { font-size: 1.75rem; line-height: 1.3; }
 }
 
 /* ---------- Abschnitts-Raster ---------- */

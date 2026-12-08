@@ -21,7 +21,8 @@ const trackingNurAufDomain = `if (location.hostname === '${trackingDomain}' || l
 interface Props { titel: string; beschreibung?: string; transparent?: boolean; noindex?: boolean; landingpage?: string; bild?: string | null; ohneKontakt?: boolean; kontaktUeberschrift?: string }
 const { titel, beschreibung = '', transparent = false, noindex = false, landingpage, bild, ohneKontakt = false, kontaktUeberschrift = 'Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit einer Denkmalimmobilie Steuern sparen können.' } = Astro.props;
 const ogBild = new URL(bild || bilder.ogStandard, Astro.site).href;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Adresse ohne „.html“ (build.format 'file' liefert /team.html) und Startseite ohne Schrägstrich – genau wie in Webflow
+const canonical = `${Astro.site!.origin}${Astro.url.pathname.replace(/(\/index)?\.html$/, '')}`;
 ---
 <!doctype html>
 <html lang="de">

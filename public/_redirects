@@ -1,4 +1,4 @@
-# Weiterleitungen alter Webflow-Adressen – werden von Cloudflare Pages gelesen (auf GitHub Pages ohne Wirkung).
+# Weiterleitungen alter Webflow-Adressen – werden von Cloudflare (Workers, statische Dateien) gelesen.
 # Abgeglichen am 25.11.2026 mit allen veröffentlichten Webflow-Seiten und CMS-Einträgen von „Deutsche Monumentum NEU“.
 
 # Alte Hilfsseiten aus Webflow
@@ -10,3 +10,95 @@
 # Mediathek: In Webflow hatte jedes Video eine eigene Seite. Auf der neuen Seite stehen alle Videos
 # gesammelt unter „Denkmal und QNG erklärt“. Vorläufig dorthin – ggf. später eigene Videoseiten.
 /mediathek-cms/*   /denkmal-und-qng-erklart   301
+
+# ---------------------------------------------------------------------------------------------
+# Weiterleitungen aus Webflow (Site Settings → Publishing → 301 Redirects), übernommen am 03.12.2026.
+# Quelle: Export der 26 Regeln + 14 Einzelregeln (22.10.2026), Ziele am 03.12. live nachgemessen.
+# Reihenfolge wichtig: Cloudflare nimmt die ERSTE passende Regel → Einzelregeln vor den Platzhaltern.
+
+# Alte Landingpages → Projektseiten (14 Einzelregeln)
+/projekt-landingpag/wuppertal-lofts               /projekte-cms/wuppertal-lofts           301
+/projekt-landingpag/wuppertal                     /projekte-cms/jugendstilvilla-wuppertal 301
+/projekt-landingpag/nurnberg                      /projekte-cms/nurnberg                  301
+/projekt-landingpag/qng-neubau-pfungstadt         /projekte-cms/pfungstadt                301
+/projekt-landingpag/germersheim                   /projekte                               301
+/projekt-landingpag/edesheim                      /projekte-cms/edesheim                  301
+/projekt-landingpag/darmstadt-pfungstadt          /projekte-cms/pfungstadt                301
+/neu-projekt-landingpage/leipzig-leutzscher-hof   /projekte-cms/leutscher-hof-leipzig     301
+/neu-projekt-landingpage/nurnberg-neu             /projekte-cms/nurnberg                  301
+/neu-projekt-landingpage/neu-projekt-5-08099      /projekte                               301
+/neu-projekt-landingpage/leipzig-palais-leutzsch  /projekte                               301
+/neu-projekt-landingpage/pfungstadt-qng           /projekte-cms/pfungstadt                301
+/neu-projekt-landingpage/edesheim-neu             /projekte-cms/edesheim                  301
+/neu-projekt-landingpage/fabrik-lofts             /projekte-cms/wuppertal-lofts           301
+
+# Alte Seiten der Vorgänger-Website
+/uber-uns             /team                                        301
+/objektankauf         /denkmalsuche                                301
+/ratgeber-afa         /denkmal-und-qng-erklart                     301
+/ratgeber-afa-termin  /denkmal-und-qng-erklart                     301
+/ratgeber-danke       /danke                                       301
+/nuernberg            /projekt-landingpages/nuernberg              301
+/nurnberg-b           /projekt-landingpages/nuernberg              301
+/pfungstadt           /projekt-landingpages/pfungstadt             301
+/wuppertal            /projekt-landingpages/wuppertal-jugendstilvilla 301
+/meerbusch            /projekte                                    301
+/nuernberg-danke      /danke                                       301
+/pfungstadt-danke     /danke                                       301
+/wuppertal-danke      /danke                                       301
+/meerbusch-danke      /danke                                       301
+/webinar              /denkmal-und-qng-erklart                     301
+/webinar-live         /denkmal-und-qng-erklart                     301
+/webinar-danke        /danke                                       301
+/news                 /                                            301
+
+# Dieselben Einzelregeln mit Schrägstrich am Ende (Webflow leitet „/xyz/“ auf „/xyz“ um, Cloudflare nicht)
+/projekt-landingpag/wuppertal-lofts/ /projekte-cms/wuppertal-lofts 301
+/projekt-landingpag/wuppertal/ /projekte-cms/jugendstilvilla-wuppertal 301
+/projekt-landingpag/nurnberg/ /projekte-cms/nurnberg 301
+/projekt-landingpag/qng-neubau-pfungstadt/ /projekte-cms/pfungstadt 301
+/projekt-landingpag/germersheim/ /projekte 301
+/projekt-landingpag/edesheim/ /projekte-cms/edesheim 301
+/projekt-landingpag/darmstadt-pfungstadt/ /projekte-cms/pfungstadt 301
+/neu-projekt-landingpage/leipzig-leutzscher-hof/ /projekte-cms/leutscher-hof-leipzig 301
+/neu-projekt-landingpage/nurnberg-neu/ /projekte-cms/nurnberg 301
+/neu-projekt-landingpage/neu-projekt-5-08099/ /projekte 301
+/neu-projekt-landingpage/leipzig-palais-leutzsch/ /projekte 301
+/neu-projekt-landingpage/pfungstadt-qng/ /projekte-cms/pfungstadt 301
+/neu-projekt-landingpage/edesheim-neu/ /projekte-cms/edesheim 301
+/neu-projekt-landingpage/fabrik-lofts/ /projekte-cms/wuppertal-lofts 301
+/uber-uns/ /team 301
+/objektankauf/ /denkmalsuche 301
+/ratgeber-afa/ /denkmal-und-qng-erklart 301
+/ratgeber-afa-termin/ /denkmal-und-qng-erklart 301
+/ratgeber-danke/ /danke 301
+/nuernberg/ /projekt-landingpages/nuernberg 301
+/nurnberg-b/ /projekt-landingpages/nuernberg 301
+/pfungstadt/ /projekt-landingpages/pfungstadt 301
+/wuppertal/ /projekt-landingpages/wuppertal-jugendstilvilla 301
+/meerbusch/ /projekte 301
+/nuernberg-danke/ /danke 301
+/pfungstadt-danke/ /danke 301
+/wuppertal-danke/ /danke 301
+/meerbusch-danke/ /danke 301
+/webinar/ /denkmal-und-qng-erklart 301
+/webinar-live/ /denkmal-und-qng-erklart 301
+/webinar-danke/ /danke 301
+/news/ / 301
+/projektseite/ /projekte 301
+/referenzseite/ /referenzen 301
+/kalkulator/ /berechnungstool 301
+
+# Platzhalter (in Webflow „/(.*)“) – nach den Einzelregeln
+/projekt-landingpag/*       /projekte    301
+/neu-projekt-landingpage/*  /projekte    301
+/projekt-kachel/*           /projekte    301
+/cta1-projekt/*             /projekte    301
+/referenz-landingpage/*     /referenzen  301
+/news-header/*              /            301
+/test-gallery/*             /            301
+/news/*                     /            301
+
+# Schrägstrich am Ende: /team/ → /team mit 301 (wie Webflow). Ohne diese Regel leitet Cloudflare
+# mit 307 (vorübergehend) weiter. Muss die LETZTE Regel bleiben (die erste passende gewinnt).
+/*/                         /:splat      301

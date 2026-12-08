@@ -15,7 +15,7 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
     <h2 id="kontakt-titel" class="h2 titel">Lassen Sie uns in einem persönlichen Gespräch klären, welche steuerlichen Vorteile diese Steuerimmobilie für Sie bereithält.</h2>
     <p class="text-normal einleitung">Füllen Sie das Formular aus – wir melden uns zeitnah mit passenden Projekten und beantworten alle Ihre Fragen. Unverbindlich und ohne Verpflichtung.</p>
     <div class="raster">
-      <form class="formular" name={lp ? 'LP Kontaktformular' : 'Kontaktformular'} action="/danke" method="post" data-schluessel={formular.schluessel} data-betreff={formular.betreff} data-absender={formular.absenderName} novalidate>
+      <form class="formular" name={lp ? 'LP Kontaktformular' : 'Kontaktformular'} action="/danke" method="post" data-schluessel={formular.schluessel} data-betreff={lp ? formular.betreffLandingpage : formular.betreff} data-absender={formular.absenderName} data-kopie={formular.kopieAn} novalidate>
         <input type="checkbox" name="botcheck" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="zwei">
           <select name="Anrede" aria-label="Anrede" required><option value="" disabled selected hidden>Anrede</option><option>Frau</option><option>Herr</option><option>Divers</option></select>
@@ -26,7 +26,7 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
         </div>
         <input name="E-Mail" type="email" placeholder="Email" aria-label="E-Mail" autocomplete="email" required />
         <div class="zwei">
-          <input name="Telefonnummer" type="tel" placeholder="Telefonnummer" aria-label="Telefonnummer" autocomplete="tel" required />
+          <input name="Telefonnummer" type="tel" placeholder="Telefonnummer" aria-label="Telefonnummer" autocomplete="tel" pattern="[0-9+\(\)\-\s]{7,}" title="Bitte nur Ziffern eingeben" required />
           <input name="PLZ" type="text" placeholder="Postleitzahl" aria-label="Postleitzahl" autocomplete="postal-code" inputmode="numeric" required />
         </div>
         {lp ? (
@@ -45,13 +45,15 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
             </select>
             <select name="Für welches Projekt interessieren Sie sich" aria-label="Für welches Projekt interessieren Sie sich?" required>
               <option value="" disabled selected hidden>Für welches Projekt interessieren Sie sich?</option>
-              {formularProjekte.map((o) => <option>{o}</option>)}
+              {formularProjekte.map((o) => <option value={o.wert}>{o.text}</option>)}
             </select>
           </>
         )}
         <textarea name="Nachricht" rows="6" placeholder="Nachricht" aria-label="Nachricht" required></textarea>
         <label class="haken"><input type="checkbox" name="Einwilligung Newsletter" /> <span>Ich bin damit einverstanden, per E-Mail Informationen über neue Immobilienprojekte zu erhalten.</span></label>
+        {formular.hcaptcha && <div class="h-captcha" data-captcha="true"></div>}
         <button class="senden" type="submit">Absenden</button>
+        {formular.datenschutzHinweis && <p class="ds-hinweis">Mit dem Absenden werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verwendet. Mehr dazu in unserer <a href="/datenschutzerklarung" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>}
         <p class="meldung" role="status" hidden></p>
       </form>
       <div class="kontakt">
@@ -95,6 +97,8 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
   .haken input:checked{background:var(--ink-weich) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat}
   .senden{justify-self:start;padding:14px 28px;border:0;border-radius:var(--radius-pill);background:var(--signal-orange-alt);color:var(--paper-bone);font:500 14px var(--font-sans);box-shadow:var(--shadow-primary);cursor:pointer}
   .meldung{margin:0;font-size:.9rem;color:var(--kennzahl-rot)}
+  .ds-hinweis{margin:0;font-size:.8rem;line-height:1.5;color:var(--ink-stumpf)}
+  .ds-hinweis a{color:inherit;text-decoration:underline}
   .kontakt{display:flex;flex-direction:column;gap:.4rem}
   .kontakt img{height:44px;width:auto;margin-bottom:2rem;align-self:flex-start}
   .schliessen{position:absolute;top:1.5rem;right:1.5rem;width:36px;height:36px;border:0;background:none;cursor:pointer}
@@ -158,3 +162,4 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
     formularAnbinden(modal.querySelector('form')!);
   }
 </script>
+{formular.hcaptcha && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
