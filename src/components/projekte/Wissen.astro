@@ -7,9 +7,9 @@ import Randhinweis from '../Randhinweis.astro';
 import Videovorschau from '../Videovorschau.astro';
 import { seite } from '../../data/cms';
 const s = seite('projekteseite').wissen;
-// Standbild + 6-Sek.-Vorschau je Tab (Mediathek-Filme 02, 03, 07, 12 – Stand 10.12.2026).
+// Standbild + 6-Sek.-Vorschau je Tab (Mediathek-Filme 02, 03, 07, 05 – Stand 10.12.2026).
 // Den YouTube-Link (videoLink) trägt Eduard im CMS nach, sobald die Filme hochgeladen sind.
-const MEDIEN = ['02', '03', '07', '12'].map((n) => ({ bild: `/videos/mediathek-${n}-standbild.jpg`, vorschau: `/videos/mediathek-${n}-vorschau-web.mp4` }));
+const MEDIEN = ['02', '03', '07', '05'].map((n) => ({ bild: `/videos/mediathek-${n}-standbild.jpg`, vorschau: `/videos/mediathek-${n}-vorschau-web.mp4` }));
 ---
 <section class="sektion">
   <div class="sektion-innen">
