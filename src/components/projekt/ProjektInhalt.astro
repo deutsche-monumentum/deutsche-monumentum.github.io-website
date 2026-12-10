@@ -33,7 +33,13 @@ const vorteilIcons = [
 const beraterBilder = [bilder.teamKovac, bilder.teamPeters];
 const infoText = landingpage ? 'Verfolgen Sie Schritt für Schritt, wie hier hochwertiger Wohnraum entsteht – dokumentiert in jeder Bauphase.' : p.infoText;
 // Vorschau-Filmchen im Videofenster (läuft beim Darüberfahren): je Projekt eine MP4 in public/videos
-const VORSCHAU: Record<string, string> = { nurnberg: '/videos/landingpage-nuernberg-vorschau-web.mp4' };
+const VORSCHAU: Record<string, string> = {
+  nurnberg: '/videos/landingpage-nuernberg-vorschau-web.mp4',
+  'asperg-ludwigsburg': '/videos/landingpage-asperg-vorschau-web.mp4',
+  'rastatt-stallungen': '/videos/landingpage-rastatt-vorschau-web.mp4',
+  edesheim: '/videos/landingpage-edesheim-vorschau-web.mp4',
+  'wuppertal-lofts': '/videos/landingpage-wuppertal-fabric-vorschau-web.mp4',
+};
 ---
   <Seitenkopf bild={p.heroBild} wort="Projekt" nummer="01" titel={headline || p.heroHeadline} text={text || p.heroSubline} fett kontur
     videoDesktop={p.heroVideoDesktop} videoHandy={p.heroVideoHandy} standbild={p.heroStandbild} />
