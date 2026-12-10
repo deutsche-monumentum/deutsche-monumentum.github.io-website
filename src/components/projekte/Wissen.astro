@@ -47,7 +47,7 @@ const MEDIEN = ['02', '03', '07', '05'].map((n) => ({ bild: `/videos/mediathek-$
   .kopfraster{display:grid;grid-template-columns:1fr .8fr;gap:4rem}
   .rechts{display:flex;flex-direction:column;align-items:flex-start}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
-  .menue{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;row-gap:2.5rem;justify-items:start;height:100%;padding:1rem 0}
+  .menue{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;row-gap:1rem;justify-items:start;height:100%;padding:1rem 0}
   .tab{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:hsl(0 0% 62.67%)}
   .tab.aktiv{color:var(--ink-tinte)}
   /* Nummer wie im FAQ-Akkordeon: Mono, Grundschrift, Malve, oben bündig, 2rem Abstand zum Titel */
@@ -67,7 +67,7 @@ const MEDIEN = ['02', '03', '07', '05'].map((n) => ({ bild: `/videos/mediathek-$
   @media (max-width:767px){
     .kopfraster{grid-template-columns:1fr}
     .tabs{grid-template-columns:1fr}
-    .menue{grid-auto-rows:auto;row-gap:2rem}
+    .menue{grid-auto-rows:auto;row-gap:1rem}
     .tab{padding:0 1.5rem}
     .titel{font-size:1.25rem}
     .beschreibung{font-size:.9rem}
