@@ -4,6 +4,7 @@ import Seitenkopf from '../../components/abschnitte/Seitenkopf.astro';
 import Laufband from '../../components/start/Laufband.astro';
 import Erklaervideo from '../../components/abschnitte/Erklaervideo.astro';
 import Aufruf from '../../components/start/Aufruf.astro';
+import Faq3 from '../../components/sektionen/Faq3.astro';
 import Button from '../../components/Button.astro';
 import Tagline from '../../components/Tagline.astro';
 import Kapitelkopf from '../../components/Kapitelkopf.astro';
@@ -15,7 +16,10 @@ import { bilder } from '../../data/bilder';
 interface Props { p: any; landingpage?: boolean; headline?: string; text?: string }
 const { p, landingpage = false, headline, text } = Astro.props;
 // Landingpage: Zähler „/ 09“, Galerie-Hinweis „05“ mit festem Text, Ort im Video ohne Großschreibung – 1:1 wie Webflow
-const gesamt = landingpage ? '09' : '07';
+// „5 Gründe“-Sektion aus Sanity (VIII.) – nur wenn Texte gepflegt sind, sonst wie bisher die Aufruf-Sektion
+const gruende = (p.gruende || []) as [string, string][];
+const mitGruenden = gruende.length > 0 && !!p.gruendeHeadline;
+const gesamt = landingpage ? '09' : (mitGruenden ? '08' : '07');
 const z = (n: string) => `${n} / ${gesamt}`;
 const ort = landingpage ? p.standort : p.standort.toUpperCase();
 const infoNummer = landingpage ? '05' : '01';
@@ -170,7 +174,15 @@ const VORSCHAU: Record<string, string> = { nurnberg: '/videos/landingpage-nuernb
     </div>
   </section>
 
-  <Aufruf />
+  {mitGruenden ? (
+    <Faq3
+      ziffer="VIII." thema={`Kaufargumente / ${p.name}`} zaehler={z('08')}
+      tagline={p.gruendeTagline || 'Kaufargumente'} nummer="08"
+      ueberschrift={p.gruendeHeadline} text={p.gruendeText}
+      knopf={{ text: p.gruendeKnopf || 'Steuersparpotenzial prüfen lassen', link: '#kontakt' }}
+      fragen={gruende.map(([frage, antwort]) => ({ frage, antwort }))}
+    />
+  ) : <Aufruf />}
 
 
 <style>

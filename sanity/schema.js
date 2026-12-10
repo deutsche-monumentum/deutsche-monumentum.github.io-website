@@ -92,6 +92,11 @@
     { name: 'vorteileHeadline', title: 'Vorteile – Überschrift', type: 'text', rows: 2, group: 'inhalt' },
     { name: 'vorteileIntro', title: 'Vorteile – Einleitung', type: 'text', rows: 3, group: 'inhalt' },
     { name: 'vorteile', title: 'Vorteile', type: 'array', group: 'inhalt', of: [{ type: 'titelText' }] },
+    { name: 'gruendeTagline', title: '5 Gründe – kleine Zeile (z. B. Kaufargumente)', type: 'string', group: 'inhalt' },
+    { name: 'gruendeHeadline', title: '5 Gründe – Überschrift', type: 'text', rows: 2, group: 'inhalt' },
+    { name: 'gruendeText', title: '5 Gründe – Text', type: 'text', rows: 3, group: 'inhalt' },
+    { name: 'gruendeKnopf', title: '5 Gründe – Knopftext', type: 'string', group: 'inhalt' },
+    { name: 'gruende', title: '5 Gründe – Punkte (aufklappbar)', type: 'array', group: 'inhalt', of: [{ type: 'titelText' }] },
 
     { name: 'standortHeadline', title: 'Standort – Überschrift', type: 'text', rows: 2, group: 'standort' },
     { name: 'standortText', title: 'Standort – Text', type: 'text', rows: 5, group: 'standort' },

@@ -114,6 +114,9 @@ export const projektDetails: typeof detailsJson = cms
       standortHeadline: s(p.standortHeadline), standortText: s(p.standortText),
       standortBilder: (p.standortBilder || []).filter(Boolean).map((u: string) => bild(u)),
       beraterHeadline: s(p.beraterHeadline), beraterText: s(p.beraterText), berater: paare(p.berater, 'titel', 'text'),
+      // Sektion „5 Gründe“ (Relume FAQ 3) – ersetzt auf Projektseiten und Landingpages die allgemeine Aufruf-Sektion
+      gruendeTagline: s(p.gruendeTagline), gruendeHeadline: s(p.gruendeHeadline), gruendeText: s(p.gruendeText),
+      gruendeKnopf: s(p.gruendeKnopf), gruende: paare(p.gruende, 'titel', 'text'),
     }))
   : detailsJson;
 
