@@ -2,5 +2,9 @@
 import Erklaervideo from '../abschnitte/Erklaervideo.astro';
 import { seite } from '../../data/cms';
 const v = seite('startseite').video;
+// Startseiten-Film „Wer wir sind“ (10.12.2026): Standbild + 6-Sek.-Vorschau (läuft beim Darüberfahren, Handy: sobald im Bild).
+// Den YouTube-Link (videoLink) trägt Eduard nach, sobald der Film hochgeladen ist.
+const STANDBILD = '/videos/startseite-wer-wir-sind-standbild.jpg';
+const VORSCHAU = '/videos/startseite-wer-wir-sind-vorschau-web.mp4';
 ---
-<Erklaervideo ziffer="IV." thema={v.thema} zaehler="04 / 10" wort={v.tagline} nummer="04" zitat={v.zitat} bild={v.bild} video={v.videoLink} animiert />
+<Erklaervideo ziffer="IV." thema={v.thema} zaehler="04 / 10" wort={v.tagline} nummer="04" zitat={v.zitat} bild={STANDBILD} video={v.videoLink} vorschau={VORSCHAU} animiert />
