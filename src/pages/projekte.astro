@@ -4,7 +4,6 @@ import Basis from '../layouts/Basis.astro';
 import Seitenkopf from '../components/abschnitte/Seitenkopf.astro';
 import Laufband from '../components/start/Laufband.astro';
 import Liste from '../components/projekte/Liste.astro';
-import Erklaervideo from '../components/abschnitte/Erklaervideo.astro';
 import Vorteile from '../components/projekte/Vorteile.astro';
 import Wissen from '../components/projekte/Wissen.astro';
 import Aufruf from '../components/start/Aufruf.astro';
@@ -17,7 +16,6 @@ const s = seite('projekteseite');
     videoDesktop={s.hero.videoDesktop} videoHandy={s.hero.videoHandy} standbild={s.hero.standbild} />
   <Laufband />
   <Liste />
-  <Erklaervideo ziffer="III." thema={s.video.thema} zaehler="03 / 05" wort={s.video.tagline} nummer="03" projekteButton={false} zitat={s.video.zitat} bild={s.video.bild} video={s.video.videoLink} />
   <Vorteile />
   <Wissen />
   <Aufruf />
