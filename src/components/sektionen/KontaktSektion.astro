@@ -1,0 +1,115 @@
+---
+// Kontakt-Sektion am Seitenende (vor dem Footer) – Aufbau wie das Kontaktformular der alten Webseite:
+// links Tagline, Überschrift und Kontaktdaten – rechts dasselbe Formular wie im Kontakt-Fenster (gleiche Felder, gleiche Anbindung),
+// Felder hier als offene Linien statt Kästchen. Das Kontakt-Fenster (Knöpfe „Kontakt aufnehmen“) bleibt unverändert.
+import Tagline from '../Tagline.astro';
+import Kapitelkopf from '../Kapitelkopf.astro';
+import Kapitelfuss from '../Kapitelfuss.astro';
+import { kontakt } from '../../data/navigation';
+import { formular, herkunft, formularProjekte } from '../../data/formular';
+interface Props {
+  ziffer: string; thema?: string; zaehler: string; nummer: string; tagline?: string;
+  ueberschrift?: string; text?: string; variante?: 'standard' | 'landingpage';
+}
+const {
+  ziffer, thema = 'Kontakt / Persönliches Gespräch', zaehler, nummer, tagline = 'Kontakt',
+  ueberschrift = 'Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit dieser Denkmalimmobilie Steuern sparen können.',
+  text = 'Füllen Sie das Formular aus – wir melden uns zeitnah und beantworten alle Ihre Fragen. Unverbindlich und ohne Verpflichtung.',
+  variante = 'standard',
+} = Astro.props;
+const lp = variante === 'landingpage';
+const einkommen = ['bis 70.000 €', '70.000 – 150.000 €', '150.000 – 250.000 €', '250.000 – 350.000 €', 'über 350.000 €'];
+const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.000 – 750.000 €', 'über 750.000 €', 'noch offen'];
+---
+<section class="sektion kontakt-sektion" id="kontaktformular">
+  <div class="sektion-innen">
+    <Kapitelkopf ziffer={ziffer} thema={thema} zaehler={zaehler} />
+    <div class="raster">
+      <div class="links">
+        <Tagline wort={tagline} nummer={nummer} />
+        <h2 class="h1 abstand-header ueberschrift">{ueberschrift}</h2>
+        <p class="text-normal">{text}</p>
+        <div class="daten">
+          <p class="daten-titel">Kontakt</p>
+          <a href={`tel:${kontakt.festnetz.replace(/\s/g, '')}`}>{kontakt.festnetz}</a>
+          <a href={`tel:${kontakt.mobil.replace(/\s/g, '')}`}>{kontakt.mobil}</a>
+          <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
+          <a href="/">{kontakt.domain}</a>
+        </div>
+      </div>
+      <form class="formular" name={lp ? 'LP Kontaktformular unten' : 'Kontaktformular unten'} action="/danke" method="post" data-schluessel={formular.schluessel} data-betreff={formular.betreff} data-absender={formular.absenderName} novalidate>
+        <input type="checkbox" name="botcheck" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="zwei">
+          <select name="Anrede" aria-label="Anrede" required><option value="" disabled selected hidden>Anrede</option><option>Frau</option><option>Herr</option><option>Divers</option></select>
+          <input name="Vorname" type="text" placeholder="Vorname" aria-label="Vorname" autocomplete="given-name" required />
+        </div>
+        <div class="zwei">
+          <input name="Nachname" type="text" placeholder="Nachname" aria-label="Nachname" autocomplete="family-name" required />
+          <input name="E-Mail" type="email" placeholder="E-Mail" aria-label="E-Mail" autocomplete="email" required />
+        </div>
+        <div class="zwei">
+          <input name="Telefonnummer" type="tel" placeholder="Telefonnummer" aria-label="Telefonnummer" autocomplete="tel" required />
+          <input name="PLZ" type="text" placeholder="Postleitzahl" aria-label="Postleitzahl" autocomplete="postal-code" inputmode="numeric" required />
+        </div>
+        {lp ? (
+          <>
+            <select name="Wie hoch ist Ihr Jahreseinkommen?" aria-label="Wie hoch ist Ihr Jahreseinkommen?" required>
+              <option value="" disabled selected hidden>Wie hoch ist Ihr Jahreseinkommen?</option>{einkommen.map((o) => <option>{o}</option>)}
+            </select>
+            <select name="Wie viel möchten Sie investieren?" aria-label="Wie viel möchten Sie investieren?" required>
+              <option value="" disabled selected hidden>Wie viel möchten Sie investieren?</option>{investition.map((o) => <option>{o}</option>)}
+            </select>
+          </>
+        ) : (
+          <>
+            <select name="Wie sind Sie auf uns aufmerksam geworden" aria-label="Wie sind Sie auf uns aufmerksam geworden?" required>
+              <option value="" disabled selected hidden>Wie sind Sie auf uns aufmerksam geworden?</option>{herkunft.map((o) => <option>{o}</option>)}
+            </select>
+            <select name="Für welches Projekt interessieren Sie sich" aria-label="Für welches Projekt interessieren Sie sich?" required>
+              <option value="" disabled selected hidden>Für welches Projekt interessieren Sie sich?</option>{formularProjekte.map((o) => <option>{o}</option>)}
+            </select>
+          </>
+        )}
+        <textarea name="Nachricht" rows="5" placeholder="Nachricht" aria-label="Nachricht" required></textarea>
+        <label class="haken"><input type="checkbox" name="Einwilligung Newsletter" /> <span>Ich bin damit einverstanden, per E-Mail Informationen über neue Immobilienprojekte zu erhalten.</span></label>
+        <button class="senden" type="submit"><span>Absenden</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" /></svg></button>
+        <p class="meldung" role="status" hidden></p>
+      </form>
+    </div>
+    <Kapitelfuss />
+  </div>
+</section>
+<style>
+  .falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .raster{display:grid;grid-template-columns:1fr 1fr;gap:3rem 6rem;align-items:start;padding-bottom:4rem}
+  .ueberschrift{font-weight:700}
+  .daten{display:flex;flex-direction:column;gap:.5rem;margin-top:3rem}
+  .daten-titel{margin:0 0 .5rem;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--mitternacht)}
+  .daten a{font-family:var(--font-daten);font-size:1rem;line-height:1.6;color:var(--ink-weich);text-decoration:none}
+  .daten a:hover{color:var(--malve)}
+  /* Formular: offene Linien wie auf der alten Webseite, Schrift und Farben aus dem Designsystem */
+  .formular{display:grid;grid-template-columns:1fr;gap:1.25rem}
+  .zwei{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1.5rem}
+  input,select,textarea{width:100%;min-height:2.75rem;margin:0;padding:.5rem .25rem;border:0;border-bottom:1px solid var(--nebelgrau);border-radius:0;background:transparent;font-family:var(--font-daten);font-size:1rem;line-height:1.6;color:var(--mitternacht)}
+  input::placeholder,textarea::placeholder{color:var(--nebelgrau);opacity:1}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--malve)}
+  select{appearance:none;-webkit-appearance:none;padding-right:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%232E2C3F' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - .25rem) 50%;cursor:pointer}
+  select:invalid{color:var(--nebelgrau)}
+  select option{color:var(--mitternacht)}
+  textarea{min-height:9rem;resize:vertical}
+  .haken{display:flex;align-items:flex-start;gap:.6rem;margin-top:.5rem;font-size:.875rem;line-height:1.5;color:var(--ink-weich);cursor:pointer}
+  .haken input{appearance:none;-webkit-appearance:none;flex:none;width:1.125rem;height:1.125rem;min-height:0;margin-top:2px;padding:0;border:1px solid var(--mitternacht);background:transparent;cursor:pointer}
+  .haken input:checked{background:var(--malve) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--malve)}
+  /* Knopf wie „Button primär“ (Malve, Pille, Pfeil) */
+  .senden{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:.75rem;padding:var(--button-pad-y) var(--button-pad-x);border:1px solid transparent;border-radius:var(--radius-pill);background:var(--signal-orange-alt);color:var(--paper-bone);font:500 13px/21.7px var(--font-sans);box-shadow:var(--shadow-primary);cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  .senden:hover{transform:scale(1.03)}
+  .senden path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .meldung{margin:0;font-size:.9rem;color:var(--kennzahl-rot)}
+  @media (max-width:991px){.raster{gap:3rem}}
+  @media (max-width:767px){.raster{grid-template-columns:1fr}}
+  @media (max-width:479px){.zwei{grid-template-columns:1fr}}
+</style>
+<script>
+  import { formularAnbinden } from '../../scripts/formular';
+  document.querySelectorAll<HTMLFormElement>('.kontakt-sektion form').forEach(formularAnbinden);
+</script>
