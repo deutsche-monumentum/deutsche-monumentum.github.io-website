@@ -30,7 +30,7 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
         <h2 class="h1 abstand-header ueberschrift">{ueberschrift}</h2>
         <p class="text-normal">{text}</p>
         <div class="daten">
-          <p class="daten-titel">Kontakt</p>
+          <h3 class="h4 daten-titel">Kontakt</h3>
           <a href={`tel:${kontakt.festnetz.replace(/\s/g, '')}`}>{kontakt.festnetz}</a>
           <a href={`tel:${kontakt.mobil.replace(/\s/g, '')}`}>{kontakt.mobil}</a>
           <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>
@@ -84,7 +84,7 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
   .raster{display:grid;grid-template-columns:1fr 1fr;gap:3rem 6rem;align-items:start;padding-bottom:4rem}
   .ueberschrift{font-weight:700}
   .daten{display:flex;flex-direction:column;gap:.5rem;margin-top:3rem}
-  .daten-titel{margin:0 0 .5rem;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--mitternacht)}
+  .daten-titel{margin:0 0 .5rem}
   .daten a{font-family:var(--font-daten);font-size:1rem;line-height:1.6;color:var(--ink-weich);text-decoration:none}
   .daten a:hover{color:var(--malve)}
   /* Formular: offene Linien wie auf der alten Webseite, Schrift und Farben aus dem Designsystem */
