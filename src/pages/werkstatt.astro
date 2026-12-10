@@ -5,13 +5,12 @@ import Layout5 from '../components/sektionen/Layout5.astro';
 import Layout414 from '../components/sektionen/Layout414.astro';
 import Layout121 from '../components/sektionen/Layout121.astro';
 import Faq3 from '../components/sektionen/Faq3.astro';
-import KontaktSektion from '../components/sektionen/KontaktSektion.astro';
 import { bilder } from '../data/bilder';
 ---
 <Basis titel="Werkstatt – Testseite | Deutsche Monumentum" noindex>
   <div style="height:var(--nav-height);background:var(--paper-warm)"></div>
   <Layout5
-    ziffer="I." thema="Werkstatt / Relume Layout 5" zaehler="01 / 05" tagline="Denkmal-AfA" nummer="01"
+    ziffer="I." thema="Werkstatt / Relume Layout 5" zaehler="01 / 04" tagline="Denkmal-AfA" nummer="01"
     ueberschrift="Warum ein Denkmal Ihre Steuerlast so stark senkt wie kaum eine andere Kapitalanlage"
     text="Beim Kauf eines Baudenkmals schreiben Sie den Sanierungsanteil über zwölf Jahre steuerlich ab – oft 70 % und mehr des Kaufpreises. So verwandeln Sie Steuerlast Schritt für Schritt in eigenes Vermögen."
     punkte={[
@@ -23,7 +22,7 @@ import { bilder } from '../data/bilder';
     bild={bilder.eduardVideo}
   />
   <Layout414
-    ziffer="II." thema="Werkstatt / Relume Layout 414" zaehler="02 / 05" tagline="Referenzen" nummer="02"
+    ziffer="II." thema="Werkstatt / Relume Layout 414" zaehler="02 / 04" tagline="Referenzen" nummer="02"
     ueberschrift="Denkmäler, die wir mit unseren Partnern neu belebt haben"
     text="Von der Kaserne in Rastatt bis zum Altbau in Wilhelmshaven: Jedes Projekt verbindet historische Bausubstanz mit zeitgemäßem Wohnen – und bietet Kapitalanlegern die steuerlichen Vorteile eines Baudenkmals."
     knopf={{ text: 'Kontakt aufnehmen', link: '#kontakt' }}
@@ -42,7 +41,7 @@ import { bilder } from '../data/bilder';
     ]}
   />
   <Layout121
-    ziffer="III." thema="Werkstatt / Relume Layout 121" zaehler="03 / 05" tagline="Ablauf" nummer="03"
+    ziffer="III." thema="Werkstatt / Relume Layout 121" zaehler="03 / 04" tagline="Ablauf" nummer="03"
     ueberschrift="In vier Schritten zu Ihrer Denkmalimmobilie"
     schritte={[
       { titel: 'Persönliches Erstgespräch', text: 'Wir klären Ihre Ziele, Ihr zu versteuerndes Einkommen und Ihren finanziellen Rahmen – unverbindlich und vertraulich.' },
@@ -54,7 +53,7 @@ import { bilder } from '../data/bilder';
     knopf2={{ text: 'aktuelle Projekte', link: '/projekte' }}
   />
   <Faq3
-    ziffer="IV." thema="Werkstatt / Relume FAQ 3" zaehler="04 / 05" tagline="Kaufargumente" nummer="04"
+    ziffer="IV." thema="Werkstatt / Relume FAQ 3" zaehler="04 / 04" tagline="Kaufargumente" nummer="04"
     ueberschrift="5 entscheidende Gründe, warum Sie mit Ihrem Investment in Asperg Steuern in eigenes Vermögen verwandeln"
     text="Die Denkmalimmobilie „König“ in Asperg vereint, was selten zusammenkommt: ein starkes Steuerinstrument, eine Top-Lage in der Region Stuttgart und Wohnungen, die sich dauerhaft gut vermieten lassen."
     knopf={{ text: 'Steuersparpotenzial prüfen lassen', link: '#kontakt' }}
@@ -66,5 +65,4 @@ import { bilder } from '../data/bilder';
       { frage: 'KfW 261: 150.000 € günstiges Darlehen und 7.500 € Zuschuss', antwort: 'Je Wohnung gibt es bis zu 150.000 € KfW-Darlehen zum Förderzins und einen Tilgungszuschuss von 5 %, also 7.500 € – den es im Neubau nicht gibt. Beim heutigen Zinsniveau sparen Sie gegenüber einem Bankdarlehen – zusammen mit dem Zuschuss – je nach Finanzierung rund 20.000 bis 30.000 €. Das verbessert Rendite und Finanzierbarkeit.' },
     ]}
   />
-  <KontaktSektion ziffer="V." zaehler="05 / 05" nummer="05" />
 </Basis>

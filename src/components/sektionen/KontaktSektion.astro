@@ -8,11 +8,11 @@ import Kapitelfuss from '../Kapitelfuss.astro';
 import { kontakt } from '../../data/navigation';
 import { formular, herkunft, formularProjekte } from '../../data/formular';
 interface Props {
-  ziffer: string; thema?: string; zaehler: string; nummer: string; tagline?: string;
+  ziffer?: string; thema?: string; zaehler?: string; nummer?: string; tagline?: string;
   ueberschrift?: string; text?: string; variante?: 'standard' | 'landingpage';
 }
 const {
-  ziffer, thema = 'Kontakt / Persönliches Gespräch', zaehler, nummer, tagline = 'Kontakt',
+  ziffer = '', thema = 'Kontakt / Persönliches Gespräch', zaehler = 'deutsche-monumentum.de', nummer, tagline = 'Kontakt',
   ueberschrift = 'Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit dieser Denkmalimmobilie Steuern sparen können.',
   text = 'Füllen Sie das Formular aus – wir melden uns zeitnah und beantworten alle Ihre Fragen. Unverbindlich und ohne Verpflichtung.',
   variante = 'standard',

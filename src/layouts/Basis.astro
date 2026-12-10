@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FooterSchlicht from '../components/FooterSchlicht.astro';
 import KontaktModal from '../components/KontaktModal.astro';
+import KontaktSektion from '../components/sektionen/KontaktSektion.astro';
 import VideoFenster from '../components/VideoFenster.astro';
 import BildFenster from '../components/BildFenster.astro';
 // Cookie-Banner und Tracking 1:1 aus Webflow übernommen (dmCookieCss, dmCookies, dmTracking)
@@ -16,8 +17,9 @@ import { trackingDomain } from '../data/formular';
 const trackingNurAufDomain = `if (location.hostname === '${trackingDomain}' || location.hostname.endsWith('.${trackingDomain}')) {${tracking}}`;
 // landingpage: CRM-Projektname der Projekt-Landingpage → schlichter Footer, Landingpage-Formular, verstecktes Feld „Projekt der Seite“ (wie Webflow #dm-lp-projekt)
 // bild: Vorschaubild für Social Media (og:image); ohne Angabe das Standardbild wie in Webflow
-interface Props { titel: string; beschreibung?: string; transparent?: boolean; noindex?: boolean; landingpage?: string; bild?: string | null }
-const { titel, beschreibung = '', transparent = false, noindex = false, landingpage, bild } = Astro.props;
+// ohneKontakt: keine Kontakt-Sektion vor dem Footer (Rechtliches, Danke, 404) · kontaktUeberschrift: eigene Überschrift (Projektseiten)
+interface Props { titel: string; beschreibung?: string; transparent?: boolean; noindex?: boolean; landingpage?: string; bild?: string | null; ohneKontakt?: boolean; kontaktUeberschrift?: string }
+const { titel, beschreibung = '', transparent = false, noindex = false, landingpage, bild, ohneKontakt = false, kontaktUeberschrift = 'Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit einer Denkmalimmobilie Steuern sparen können.' } = Astro.props;
 const ogBild = new URL(bild || bilder.ogStandard, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -51,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <Header transparent={transparent} />
-    <main><slot /></main>
+    <main><slot />{!ohneKontakt && <KontaktSektion ueberschrift={kontaktUeberschrift} variante={landingpage ? 'landingpage' : 'standard'} />}</main>
     {landingpage ? <FooterSchlicht /> : <Footer />}
     <KontaktModal variante={landingpage ? 'landingpage' : 'standard'} />
     {landingpage && <div id="dm-lp-projekt" hidden>{landingpage}</div>}

@@ -1,13 +1,13 @@
 ---
 // „— KAPITEL · Nº 03“ über den Überschriften – 1:1 nach Webflow (margin_tagline_botton):
 // Strich (in Webflow Bild „::before.svg“, 18 × 1 px) oben am Text, direkt davor ohne Abstand – jetzt als Fläche in Malve
-interface Props { wort?: string; nummer: string; hell?: boolean }
+interface Props { wort?: string; nummer?: string; hell?: boolean }
 const { wort = 'Kapitel', nummer, hell = false } = Astro.props;
 ---
 <div class:list={['tagline', { hell }]}>
   <span class="strich" aria-hidden="true"></span>
   <span class="wort">{wort}</span>
-  <span class="nr">· Nº {nummer}</span>
+  {nummer && <span class="nr">· Nº {nummer}</span>}
 </div>
 <style>
   .tagline{display:flex;padding-bottom:1.5rem}

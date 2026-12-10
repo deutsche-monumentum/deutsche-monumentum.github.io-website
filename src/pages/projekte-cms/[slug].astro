@@ -13,6 +13,6 @@ const { p } = Astro.props;
 const subtitle = projekte.find((x) => x.slug === p.slug)?.titel ?? p.name;
 const kachelbild = projekte.find((x) => x.slug === p.slug)?.bild || p.heroBild;
 ---
-<Basis titel={`${subtitle} | Deutsche Monumentum`} beschreibung={p.heroSubline} bild={kachelbild}>
+<Basis titel={`${subtitle} | Deutsche Monumentum`} beschreibung={p.heroSubline} bild={kachelbild} kontaktUeberschrift={`Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit dieser ${projekte.find((x) => x.slug === p.slug)?.kategorie?.startsWith('QNG') ? 'Immobilie' : 'Denkmalimmobilie'} Steuern sparen können.`}>
   <ProjektInhalt p={p} />
 </Basis>
