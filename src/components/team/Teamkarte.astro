@@ -21,6 +21,7 @@ const { bild, rolle, nummer, jahr, name, text } = Astro.props;
 </div>
 <style>
   .karte{display:flex;flex-direction:column;align-items:center;width:100%;max-width:250px}
+  @media (max-width:767px){.karte,.bild-abstand,.zeile-abstand{max-width:none}}
   .bild-abstand{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:295.8px;padding-bottom:18px}
   .bild{position:relative;display:flex;overflow:hidden;width:100%;border-radius:5px;box-shadow:0 30px 60px 0 rgba(21,20,15,.18)}
   .innen{width:100%;padding:.5rem}

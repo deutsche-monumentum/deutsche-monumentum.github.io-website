@@ -28,6 +28,8 @@ const s = seite('teamseite').team;
   .rechts{display:flex;flex-direction:column;align-items:flex-end}
   .liste{display:grid;grid-template-columns:repeat(4,1fr);gap:4rem 2rem}
   @media (max-width:991px){.liste{grid-template-columns:repeat(3,1fr)}}
+  /* Zwischen Handy und Tablet: zwei Karten nebeneinander */
+  @media (max-width:767px){.liste{grid-template-columns:1fr 1fr}}
   @media (max-width:767px){.kopfraster{grid-template-columns:1fr}.rechts{align-items:flex-start}.liste{gap:3rem 2rem}}
   @media (max-width:479px){.liste{grid-template-columns:1fr 1fr}}
 </style>
