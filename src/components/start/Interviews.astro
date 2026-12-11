@@ -28,7 +28,7 @@ const VORSCHAU: Record<string, { bild: string; video: string }> = {
     <div class="karten">
       {s.karten.map((i) => (
         <article class="karte">
-          <div class="buehne"><Videovorschau bild={VORSCHAU[i.name]?.bild ?? i.bild} vorschau={VORSCHAU[i.name]?.video} alt={`Interview mit ${i.name}`} /></div>
+          <div class="buehne"><Videovorschau bild={VORSCHAU[i.name]?.bild ?? i.bild} vorschau={VORSCHAU[i.name]?.video} video={(i as any).video ?? ''} alt={`Interview mit ${i.name}`} /></div>
           <div class="inhalt">
             <div class="sterne-zeile"><Sterne /></div>
             <div class="zitat"><p class="text-small">{i.zitat}</p></div>
