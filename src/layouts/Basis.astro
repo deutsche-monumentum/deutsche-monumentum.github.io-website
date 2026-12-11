@@ -19,7 +19,7 @@ const trackingNurAufDomain = `if (location.hostname === '${trackingDomain}' || l
 // bild: Vorschaubild für Social Media (og:image); ohne Angabe das Standardbild wie in Webflow
 // ohneKontakt: keine Kontakt-Sektion vor dem Footer (Rechtliches, Danke, 404) · kontaktUeberschrift: eigene Überschrift (Projektseiten)
 interface Props { titel: string; beschreibung?: string; transparent?: boolean; noindex?: boolean; landingpage?: string; bild?: string | null; ohneKontakt?: boolean; kontaktUeberschrift?: string }
-const { titel, beschreibung = '', transparent = false, noindex = false, landingpage, bild, ohneKontakt = false, kontaktUeberschrift = 'Erfahren Sie in einem persönlichen Gespräch, wie auch Sie mit einer Denkmalimmobilie Steuern sparen können.' } = Astro.props;
+const { titel, beschreibung = '', transparent = false, noindex = false, landingpage, bild, ohneKontakt = false, kontaktUeberschrift = 'Lassen Sie uns in einem persönlichen Gespräch klären, welche steuerlichen Vorteile diese Steuerimmobilie für Sie bereithält.' } = Astro.props;
 const ogBild = new URL(bild || bilder.ogStandard, Astro.site).href;
 // Adresse ohne „.html“ (build.format 'file' liefert /team.html) und Startseite ohne Schrägstrich – genau wie in Webflow
 const canonical = `${Astro.site!.origin}${Astro.url.pathname.replace(/(\/index)?\.html$/, '')}`;

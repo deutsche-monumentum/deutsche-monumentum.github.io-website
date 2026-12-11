@@ -19,12 +19,12 @@ const investition = ['200.000 – 350.000 €', '350.000 – 500.000 €', '500.
         <input type="checkbox" name="botcheck" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="zwei">
           <select name="Anrede" aria-label="Anrede" required><option value="" disabled selected hidden>Anrede</option><option>Frau</option><option>Herr</option><option>Divers</option></select>
+          <input name="Vorname" type="text" placeholder="Vorname" aria-label="Vorname" autocomplete="given-name" required />
         </div>
         <div class="zwei">
-          <input name="Vorname" type="text" placeholder="Vorname" aria-label="Vorname" autocomplete="given-name" required />
           <input name="Nachname" type="text" placeholder="Nachname" aria-label="Nachname" autocomplete="family-name" required />
+          <input name="E-Mail" type="email" placeholder="Email" aria-label="E-Mail" autocomplete="email" required />
         </div>
-        <input name="E-Mail" type="email" placeholder="Email" aria-label="E-Mail" autocomplete="email" required />
         <div class="zwei">
           <input name="Telefonnummer" type="tel" placeholder="Telefonnummer" aria-label="Telefonnummer" autocomplete="tel" pattern="[0-9+\(\)\-\s]{7,}" title="Bitte nur Ziffern eingeben" required />
           <input name="PLZ" type="text" placeholder="Postleitzahl" aria-label="Postleitzahl" autocomplete="postal-code" inputmode="numeric" required />
