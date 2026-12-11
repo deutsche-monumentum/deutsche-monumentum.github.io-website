@@ -7,6 +7,12 @@ import Videovorschau from '../Videovorschau.astro';
 import Sterne from '../Sterne.astro';
 import { seite } from '../../data/cms';
 const s = seite('startseite').interviews;
+// Standbild + 6-Sekunden-Vorschau (beim Darüberfahren) je Kunde – aus den Rohvideos ohne Untertitel, einheitlich beschnitten
+const VORSCHAU: Record<string, { bild: string; video: string }> = {
+  'Michael Dorn': { bild: '/bilder/interviews/interview-dorn-standbild.jpg', video: '/videos/interview-dorn-vorschau-web.mp4' },
+  'Volker Bollinger': { bild: '/bilder/interviews/interview-bollinger-standbild.jpg', video: '/videos/interview-bollinger-vorschau-web.mp4' },
+  'Steffen Hermann': { bild: '/bilder/interviews/interview-hermann-standbild.jpg', video: '/videos/interview-hermann-vorschau-web.mp4' },
+};
 ---
 <section class="sektion" id="interviews-sektion" data-eigen>
   <div class="sektion-innen">
@@ -22,7 +28,7 @@ const s = seite('startseite').interviews;
     <div class="karten">
       {s.karten.map((i) => (
         <article class="karte">
-          <div class="buehne"><Videovorschau bild={i.bild} alt={`Interview mit ${i.name}`} /></div>
+          <div class="buehne"><Videovorschau bild={VORSCHAU[i.name]?.bild ?? i.bild} vorschau={VORSCHAU[i.name]?.video} alt={`Interview mit ${i.name}`} /></div>
           <div class="inhalt">
             <div class="sterne-zeile"><Sterne /></div>
             <div class="zitat"><p class="text-small">{i.zitat}</p></div>
