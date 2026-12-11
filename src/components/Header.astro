@@ -6,24 +6,28 @@
 // Erneuter Klick spielt alles rückwärts. Inhalt linksbündig (statt mittig wie im Video).
 import Button from './Button.astro';
 import { menue } from '../data/navigation';
+// landingpage: Meta-Landingpages wie in Webflow – ohne Hamburger-Menü und Logo ohne Link zur Hauptseite (Besucher bleiben im Funnel)
+interface Props { transparent?: boolean; landingpage?: boolean }
+const { landingpage = false } = Astro.props;
+const LogoTag = landingpage ? 'span' : 'a';
 ---
 <header class="kopf">
   <div class="bar">
-    <a class="logo-link" href="/" aria-label="Deutsche Monumentum – Startseite">
+    <LogoTag class="logo-link" {...(landingpage ? {} : { href: '/', 'aria-label': 'Deutsche Monumentum – Startseite' })}>
       <!-- Heller Hof hinter dem Logo in der Seitenfarbe – immer sichtbar, damit das Logo auf Bild und Text lesbar bleibt -->
       <span class="schein" aria-hidden="true"></span>
       <img class="logo" src="/bilder/logo-deutsche-monumentum.png" alt="Deutsche Monumentum" width="160" height="44" />
-    </a>
+    </LogoTag>
     <div class="rechts">
-      <span class="kontakt-btn"><Button href="/#kontakt" variante="klein">Kontaktformular</Button></span>
-      <button class="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue">
+      <span class="kontakt-btn"><Button href={landingpage ? '#kontakt' : '/#kontakt'} variante="klein">Kontaktformular</Button></span>
+      {!landingpage && <button class="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue">
         <i></i><i></i><i></i>
-      </button>
+      </button>}
     </div>
   </div>
 </header>
 
-<div class="menue" id="hauptmenue" hidden>
+{!landingpage && <div class="menue" id="hauptmenue" hidden>
   <div class="karte">
     <nav class="links" aria-label="Hauptmenü">
       <div class="liste">
@@ -36,7 +40,7 @@ import { menue } from '../data/navigation';
       </div>
     </nav>
   </div>
-</div>
+</div>}
 
 <style>
   /* wie Webflow (navbar16_component): fest oben, durchsichtig, ohne Weichzeichner – Logo und Menüknopf mit hellem Hof */
