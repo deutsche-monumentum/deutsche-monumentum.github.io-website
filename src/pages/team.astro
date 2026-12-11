@@ -6,7 +6,6 @@ import Laufband from '../components/start/Laufband.astro';
 import Team from '../components/team/Team.astro';
 import Leistungen from '../components/team/Leistungen.astro';
 import Interviews from '../components/start/Interviews.astro';
-import Erklaervideo from '../components/abschnitte/Erklaervideo.astro';
 import Stimmen from '../components/start/Stimmen.astro';
 import { seite } from '../data/cms';
 const s = seite('teamseite');
@@ -18,7 +17,5 @@ const s = seite('teamseite');
   <Team />
   <Leistungen />
   <Interviews />
-  <Erklaervideo ziffer="IV." thema={s.video.thema} zaehler="04 / 05" wort={s.video.tagline} nummer="04" projekteButton={false}
-    zitat={s.video.zitat} bild={s.video.bild} video={s.video.videoLink} />
   <Stimmen />
 </Basis>
