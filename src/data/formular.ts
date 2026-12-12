@@ -10,7 +10,7 @@ export const formular = {
   // Kopie jeder Anfrage an den Zoho-CRM-Parser (in Webflow: Email Notifications → To).
   // Web3Forms-Parameter „ccemail“ – nur im bezahlten Tarif (Pro). Leer = keine Kopie.
   // Ohne Pro-Tarif muss die Kopie anders laufen (z. B. Weiterleitungsregel im Postfach info@).
-  kopieAn: '',  // Adresse des Zoho-Parsers – steht nicht im öffentlichen Repo, bei Eduard erfragen
+  kopieAn: '5p85jo4d@parser.eu.zohocrm.com',  // Zoho-CRM-Parser (Web3Forms Pro aktiv seit 11.12.2026; Parser nimmt nur Mails von web3forms an)
   // Datenschutz-Hinweis unter dem Absenden-Knopf (in Webflow gab es keinen). Eingeschaltet am 05.12.2026.
   datenschutzHinweis: true,
   // Spamschutz hCaptcha (im kostenlosen Web3Forms-Tarif enthalten). Zum Einschalten ALLE DREI Schritte:
