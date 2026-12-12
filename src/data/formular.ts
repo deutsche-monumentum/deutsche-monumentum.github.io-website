@@ -1,3 +1,4 @@
+import { projekte } from './cms';
 // Kontaktformular: Versand per E-Mail über Web3Forms (web3forms.com).
 // Den Zugangsschlüssel („Access Key“) bekommt man kostenlos auf web3forms.com, er wird an die Empfänger-Adresse geschickt.
 // Ist kein Schlüssel eingetragen, zeigt das Formular nur einen Hinweis statt zu senden.
@@ -26,14 +27,24 @@ export const trackingDomain = 'deutsche-monumentum.de';
 // Auswahllisten im Kontaktformular – 1:1 wie im Webflow-Formular (Werte wie im CRM)
 export const herkunft = ['Google', 'Youtube', 'Instagram', 'Linkedin', 'Facebook'];
 // Projekte: „wert“ geht an Zoho und darf NICHT geändert werden (Zoho ordnet danach zu), „text“ sieht der Besucher.
-// Stand Webflow live 03.12.2026, Reihenfolge wie dort.
-export const formularProjekte = [
-  { wert: 'Nürnberg', text: 'Denkmal Nürnberg' },
-  { wert: 'Pfungstadt QNG', text: 'Pfungstadt QNG' },
-  { wert: 'Wuppertal Fabrik', text: 'Fabrik Lofts Wuppertal' },
-  { wert: 'Leipzig', text: 'Leipzig Gründerzeithaus' },
-  { wert: 'Edesheim', text: 'Weingut Renner Edesheim' },
-  { wert: 'Wuppertal Gründerzeit', text: 'Wuppertal Gründerzeithaus' },
-  { wert: 'Asperg', text: 'Denkmal Asperg / Ludwigsburg' },
-  { wert: 'Rastatt', text: 'Stallungen in Rastatt' },
+// „slug“ = Projekt in Sanity. Die REIHENFOLGE im Formular kommt automatisch aus Sanity (Feld „Reihenfolge“),
+// also immer genau wie auf der Projekte-Seite. Neue Projekte in Sanity ohne Eintrag hier erscheinen am Ende
+// mit ihrem Namen als Wert – dann hier einen Eintrag mit dem Zoho-Namen ergänzen.
+export const formularProjekteBasis = [
+  { slug: 'nurnberg', wert: 'Nürnberg', text: 'Denkmal Nürnberg' },
+  { slug: 'pfungstadt', wert: 'Pfungstadt QNG', text: 'Pfungstadt QNG' },
+  { slug: 'wuppertal-lofts', wert: 'Wuppertal Fabrik', text: 'Fabrik Lofts Wuppertal' },
+  { slug: 'leutscher-hof-leipzig', wert: 'Leipzig', text: 'Leipzig Gründerzeithaus' },
+  { slug: 'edesheim', wert: 'Edesheim', text: 'Weingut Renner Edesheim' },
+  { slug: 'jugendstilvilla-wuppertal', wert: 'Wuppertal Gründerzeit', text: 'Wuppertal Gründerzeithaus' },
+  { slug: 'asperg-ludwigsburg', wert: 'Asperg', text: 'Denkmal Asperg / Ludwigsburg' },
+  { slug: 'rastatt-stallungen', wert: 'Rastatt', text: 'Stallungen in Rastatt' },
 ];
+const sanityReihenfolge = projekte.map((p) => p.slug);
+const platz = (slug: string) => { const i = sanityReihenfolge.indexOf(slug); return i < 0 ? 999 : i; };
+export const formularProjekte = [
+  ...formularProjekteBasis,
+  ...projekte
+    .filter((p) => p.slug && !formularProjekteBasis.some((f) => f.slug === p.slug))
+    .map((p) => ({ slug: p.slug, wert: p.name.replace(/[„“"]/g, ''), text: p.name.replace(/[„“"]/g, '') })),
+].sort((a, b) => platz(a.slug) - platz(b.slug));
