@@ -19,6 +19,9 @@ export function formularAnbinden(form: HTMLFormElement) {
     try { if (utmJetzt && marketing) sessionStorage.setItem('dm-utm', utmJetzt); utm = utmJetzt || (marketing ? sessionStorage.getItem('dm-utm') || '' : ''); } catch { utm = utmJetzt; }
     const projektSeite = document.getElementById('dm-lp-projekt')?.textContent?.trim() || '';
     const daten: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
+    // Zoho-Parser liest die Formular-Mail zeilenweise: Absätze in der Nachricht verschieben sonst alle folgenden Felder.
+    // Deshalb Zeilenumbrüche durch „ / “ ersetzen (Text bleibt vollständig). Leere Nachricht ist erlaubt.
+    if (typeof daten.Nachricht === 'string') daten.Nachricht = daten.Nachricht.replace(/\s*[\r\n]+\s*/g, ' / ').trim();
     daten['Einwilligung Newsletter'] = (form.elements.namedItem('Einwilligung Newsletter') as HTMLInputElement).checked ? 'Ja' : 'Nein';
     Object.assign(daten, {
       'Seiten-URL': location.href, UTM: utm, 'Projekt der Seite': projektSeite,
