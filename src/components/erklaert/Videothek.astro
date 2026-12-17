@@ -14,6 +14,8 @@ const reiter = s.reiter;
 import { existsSync } from 'node:fs';
 const datei = (n: string, endung: string) => { const f = `/videos/mediathek-${n.padStart(2, '0')}-${endung}`; return existsSync(`public${f}`) ? f : undefined; };
 const medien = (v: { nummer: string; coverbild?: string }) => ({ bild: datei(v.nummer, 'standbild.jpg') || v.coverbild, vorschau: datei(v.nummer, 'vorschau-web.mp4') });
+// Nur vollständige Kacheln zeigen: Videolink + Standbild + Vorschau – sonst keine Platzhalter-Kachel
+const sichtbar = liste.filter((v) => { const m = medien(v); return !!(v.video && m.bild && m.vorschau); });
 ---
 <section class="sektion">
   <div class="sektion-innen">
@@ -30,7 +32,7 @@ const medien = (v: { nummer: string; coverbild?: string }) => ({ bild: datei(v.n
         {reiter.map((r, i) => <button type="button" class:list={['reiter-link', { aktiv: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'}>{r}</button>)}
       </div>
       <div class="liste">
-        {liste.map((v) => { const m = medien(v); return (
+        {sichtbar.map((v) => { const m = medien(v); return (
           <div class="item" data-thema={v.thema}>
             <div class="bild-abstand">
               <div class="bildrahmen">
