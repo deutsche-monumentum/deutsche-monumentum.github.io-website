@@ -101,14 +101,14 @@
         "titel": "Wie die Denkmalabschreibung funktioniert",
         "text": "Statt 2 % über fünfzig Jahre schreiben Sie den Sanierungsanteil in nur zwölf Jahren ab: acht Jahre je 9 %, danach vier Jahre je 7 %.",
         "bild": "https://s3.amazonaws.com/webflow-prod-assets/662bdbeb1e60c91c67269307/6a451b36d6e7edc9a4cc0634_Bild%20edi.png",
-        "videoLink": ""
+        "videoLink": "https://youtu.be/tPau5XTnS_Y"
       },
       {
         "_type": "wissensthema",
         "titel": "Wie Sie die Abschreibung nutzen",
         "text": "Ein Beispiel von der Finanzierung bis zum Monat: Eigenkapital nur für die Kaufnebenkosten, Miete und Steuervorteil tragen Zins und Tilgung.",
         "bild": "https://s3.amazonaws.com/webflow-prod-assets/662bdbeb1e60c91c67269307/6a451b36d6e7edc9a4cc0634_Bild%20edi.png",
-        "videoLink": ""
+        "videoLink": "https://youtu.be/Yjs-xLhDqto"
       },
       {
         "_type": "wissensthema",
@@ -122,7 +122,7 @@
         "titel": "Warum heute und nicht irgendwann",
         "text": "Jedes Jahr, das Sie warten, zahlen Sie Steuern, die Sie hätten nutzen können. Warum sich der frühe Einstieg lohnt.",
         "bild": "https://s3.amazonaws.com/webflow-prod-assets/662bdbeb1e60c91c67269307/6a451b36d6e7edc9a4cc0634_Bild%20edi.png",
-        "videoLink": ""
+        "videoLink": "https://youtu.be/moNMP_meQ_E"
       }
     ]
   },
